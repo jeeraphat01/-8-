@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คณิตศาสตร์ บทที่ 8 วงกลม – ทบทวนบทเรียน</title>
+<meta name="claude:search" content="เว็บทบทวนคณิตศาสตร์ บทที่ 8 วงกลม ภาษาไทย มี 5 หน่วย ตัวอย่างพร้อมวิธีทำทีละขั้น การตัดทอนเศษส่วน แบบฝึกหัดสุ่มโจทย์ และสรุปสูตร ธีมพาสเทลน่ารักบนพื้นขาว">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Itim&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#2d3047;--mut:#6b7090;--blue:#4aa3df;--bl:#e3f2fd;--pink:#ec6fa0;--pk:#fde8f0;--vio:#8e6fd8;--vl:#efe8fb;--yel:#fff6d6;--red:#e5484d;--ok:#2e9e6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',sans-serif;font-size:17px;line-height:1.7}
+header{background:linear-gradient(120deg,var(--bl),var(--pk) 55%,var(--yel));padding:28px 18px 20px;text-align:center;border-bottom:3px dashed #d9cdf3}
+header small{letter-spacing:.25em;color:var(--vio);font-weight:700}
+header h1{margin:4px 0;font-size:clamp(26px,5vw,40px)}
+header p{margin:0;color:var(--mut)}
+.bar{max-width:520px;margin:14px auto 0;background:#fff;border-radius:99px;height:16px;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 2px #d9cdf3}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .6s}
+nav{position:sticky;top:0;z-index:9;background:#fffffff2;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #eee;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+nav button{flex:none;border:2px solid #e6def8;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+main{max-width:860px;margin:0 auto;padding:18px}
+section{display:none;animation:in .5s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{border-radius:20px;padding:16px 20px;margin:16px 0;border:2px solid #eee}
+.b{background:var(--bl);border-color:#cfe6f8}.p{background:var(--pk);border-color:#f8cfe0}.v{background:var(--vl);border-color:#ddd0f6}.y{background:var(--yel);border-color:#f3e3a0}.w{background:#fff}
+h2{margin:6px 0}h3{margin:4px 0}
+.mas{display:flex;gap:12px;align-items:flex-start}.mas span{font-size:44px;line-height:1}
+.mas div{background:#fff;border-radius:16px;padding:8px 14px;border:2px solid #f3e3a0}
+.fm{font-size:1.2em;font-weight:700;text-align:center;background:#fff;border-radius:14px;padding:8px;margin:8px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.fr i{font-style:normal;border-bottom:2px solid currentColor;padding:0 3px}.fr b{font-weight:inherit;padding:0 3px}
+s{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:var(--red)}
+.c-r{color:var(--red)}.c-b{color:var(--blue)}.c-v{color:var(--vio)}.c-p{color:var(--pink)}
+button.t{border:0;border-radius:12px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer;margin:3px 4px 3px 0;background:var(--vio);color:#fff}
+button.t.alt{background:var(--blue)}button.t.pk{background:var(--pink)}button.t.gr{background:#9aa0bd}
+.st{display:none;padding:4px 10px;margin:4px 0;border-left:4px solid var(--blue);background:#fff;border-radius:0 10px 10px 0}
+.st.show{display:block;animation:in .5s}
+.hint,.ans{display:none;margin:6px 0;padding:6px 12px;border-radius:10px}
+.hint{background:var(--yel)}.ans{background:#dff6ea;font-weight:700}
+.hint.show,.ans.show{display:block;animation:in .4s}
+.lv{font-size:.8em;background:var(--vio);color:#fff;border-radius:99px;padding:1px 10px;margin-right:6px}
+input,select{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid #d9cdf3;max-width:100%}
+input[type=range]{width:100%;padding:0}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:2px solid #eee;padding:6px 10px;text-align:left}th{background:var(--vl)}
+.scroll{overflow-x:auto}
+#fb{margin:8px 0;font-weight:700}.good{color:var(--ok)}.bad{color:var(--red)}
+#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border:0;border-radius:50%;width:44px;height:44px;background:var(--pink);color:#fff;font-size:20px;cursor:pointer;z-index:9}
+.nx{display:flex;justify-content:space-between;margin-top:20px}
+.draw{stroke-dasharray:440;stroke-dashoffset:440;animation:dr 3s ease-out infinite}@keyframes dr{to{stroke-dashoffset:0}}
+.arm{transform-origin:150px 90px;animation:sp 3s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.fg{display:block;width:100%;max-width:270px;margin:8px auto;background:#fff;border-radius:14px;border:2px dashed #ddd0f6}
+.card{transition:.2s}.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px #8e6fd825}
+.mas span{display:inline-block;animation:wg 2.5s infinite}@keyframes wg{50%{transform:rotate(-12deg) scale(1.08)}}
+.op{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;font:inherit;font-weight:600;border-radius:14px;border:2px solid #ddd0f6;background:#fff;cursor:pointer;transition:.15s}
+.op:hover{background:var(--vl);transform:scale(1.015)}.op.okb{background:#dff6ea;border-color:var(--ok)}.op.nob{background:#fde3e3;border-color:var(--red)}
+.cf{position:fixed;top:-30px;font-size:24px;pointer-events:none;z-index:20;animation:fall 1.7s ease-in forwards}@keyframes fall{to{transform:translateY(108vh) rotate(400deg);opacity:.3}}
+body{font-family:'Mali','Sarabun',sans-serif;background-image:radial-gradient(#efe8fb 1.5px,transparent 1.5px);background-size:22px 22px}
+h1,h2,h3,h4,button,nav button,.lv{font-family:'Itim','Mali',sans-serif}
+header{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#cfe9ff,transparent 45%),radial-gradient(circle at 85% 30%,#ffd3e6,transparent 45%),radial-gradient(circle at 50% 110%,#fff0b3,transparent 50%),#fff;padding:34px 18px 24px}
+header h1{background:linear-gradient(90deg,#4aa3df,#8e6fd8,#ec6fa0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(30px,6vw,48px)}
+header::after{content:'⭕ 📐 ✏️ 🧮 ⭐';position:absolute;inset:auto 0 4px 0;letter-spacing:.6em;opacity:.35;font-size:22px;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+nav{backdrop-filter:blur(10px);gap:10px}
+nav button{border-width:0;box-shadow:0 3px 0 #0002;background:color-mix(in srgb,var(--c,#8e6fd8) 16%,#fff);transition:.15s}
+nav button:nth-child(1){--c:#ec6fa0}nav button:nth-child(2){--c:#4aa3df}nav button:nth-child(3){--c:#f2b705}nav button:nth-child(4){--c:#2e9e6b}nav button:nth-child(5){--c:#8e6fd8}nav button:nth-child(6){--c:#ff8a5b}nav button:nth-child(7){--c:#1fb5b5}
+nav button:hover{transform:translateY(-3px) rotate(-2deg)}nav button.on{background:var(--c);color:#fff;transform:scale(1.07)}
+.card{border-radius:24px;box-shadow:0 6px 18px #8e6fd814}.card.w{border-top:6px solid var(--vio)}
+button.t{background:linear-gradient(180deg,#a78bf0,#8e6fd8);box-shadow:0 4px 0 #6a4fb5;border-radius:99px;padding:8px 18px;transition:transform .12s,box-shadow .12s}
+button.t.alt{background:linear-gradient(180deg,#6fc0f2,#4aa3df);box-shadow:0 4px 0 #2f7fb8}button.t.pk{background:linear-gradient(180deg,#f58fb7,#ec6fa0);box-shadow:0 4px 0 #bb4f7c}button.t.gr{background:linear-gradient(180deg,#b4b9d3,#9aa0bd);box-shadow:0 4px 0 #727897}
+button.t:hover{transform:translateY(-4px) rotate(-1.5deg) scale(1.05)}button.t:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}button.lock{opacity:.45;filter:grayscale(.6)}
+.op{border-width:3px;border-radius:18px;padding:12px 14px;font-size:1.08em;box-shadow:0 4px 0 #0002;display:flex;align-items:center;gap:12px}
+.op:nth-child(1){background:#ffe3ee;border-color:#ec6fa0}.op:nth-child(2){background:#dcefff;border-color:#4aa3df}.op:nth-child(3){background:#fff2bd;border-color:#f2b705}.op:nth-child(4){background:#e8defc;border-color:#8e6fd8}
+.op .lt{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 0 0 3px currentColor}
+.op:nth-child(1) .lt{color:#ec6fa0}.op:nth-child(2) .lt{color:#4aa3df}.op:nth-child(3) .lt{color:#d49a00}.op:nth-child(4) .lt{color:#8e6fd8}
+.op:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.04)}.op:active{transform:translateY(2px);box-shadow:0 1px 0 #0003}
+.op.okb{background:#2e9e6b!important;border-color:#1f7a50!important;color:#fff;animation:ok .5s}.op.okb::after{content:'✔ ถูกต้อง';margin-left:auto}
+.op.nob{background:#e5484d!important;border-color:#b32d31!important;color:#fff;opacity:1}.op.nob::after{content:'✖ ยังไม่ใช่';margin-left:auto}@keyframes ok{40%{transform:scale(1.06)}}
+.op:disabled{cursor:not-allowed}
+.why{font-size:.88em;color:#5b4a9e;background:#f3edff;border-radius:10px;padding:3px 10px;margin-top:4px}
+.pp{position:fixed;font-size:20px;pointer-events:none;z-index:30;animation:pp .9s ease-out forwards}@keyframes pp{0%{transform:translateY(0) scale(.3);opacity:1}60%{transform:translateY(-34px) scale(1.3)}100%{transform:translateY(-62px) scale(.8);opacity:0}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:12px 0}
+.fcard{background:#fff;border-radius:24px;padding:14px;border:3px solid var(--c);box-shadow:0 6px 0 var(--c);text-align:center;transition:.2s}.fcard:hover{transform:translateY(-5px) rotate(-1deg)}
+.fcard .fe{font-size:36px;animation:wg 3s infinite}.fcard h4{margin:2px 0 6px}.ff{font-weight:700;font-size:1.1em;background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:14px;padding:6px}.tip{font-size:.85em;color:var(--mut)}.fcard .fg{border:0}
+table th{background:linear-gradient(90deg,#efe8fb,#fde8f0)}
+.op,.op.okb,.op.nob{color:#000}
+.op.okb{background:#7fe3a6!important;border-color:#1f9d55!important}.op.nob{background:#ff9fa2!important;border-color:#d62f35!important}
+</style>
+</head>
+<body>
+<header>
+<small>MATHEMATICS REVIEW</small>
+<h1>บทที่ 8 วงกลม (CIRCLE)</h1>
+<p>เรียนรู้ เข้าใจสูตร ฝึกคิด พิชิตโจทย์วงกลม</p>
+<p style="display:inline-block;margin-top:10px;padding:3px 16px;border-radius:99px;background:#fff;box-shadow:0 3px 0 #d9cdf3;font-family:'Itim',sans-serif;font-size:.95em;color:#8e6fd8">🎓 ACE ACADEMY · BY KRU NEWT</p>
+<div class="bar"><i id="pg"></i></div>
+<p id="pt" style="font-size:.9em;margin-top:4px"></p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s1">
+<div class="card y mas"><span>🦉</span><div>สวัสดีจ้ะ! ครูนกฮูกจะพาเรียนวงกลมไปทีละขั้นนะ ลองลากแถบด้านล่างดูเลย</div></div>
+<div class="card w">
+<h2>8.1 ส่วนต่าง ๆ ของวงกลม</h2>
+<p><b>วงกลม</b> คือรูปปิดบนระนาบที่ประกอบด้วยเส้นโค้ง โดยจุดทุกจุดบนเส้นโค้งอยู่ห่างจากจุดตรึงจุดหนึ่งเท่ากัน จุดตรึงนี้คือ <b class="c-r">จุดศูนย์กลาง</b></p>
+<svg viewBox="0 0 300 200" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="วงกลมแสดงรัศมีและเส้นผ่านศูนย์กลาง">
+<circle id="cc" cx="150" cy="100" r="60" fill="#f4f9ff" stroke="#ec6fa0" stroke-width="4"/>
+<line id="dl" stroke="#8e6fd8" stroke-width="3"/><line id="rl" stroke="#4aa3df" stroke-width="4"/>
+<circle cx="150" cy="100" r="5" fill="#e5484d"/>
+<text x="156" y="94" font-size="12" fill="#e5484d">O</text>
+<text id="rt" font-size="12" fill="#4aa3df" font-weight="700"></text>
+<text id="dt" x="150" y="192" text-anchor="middle" font-size="13" fill="#8e6fd8" font-weight="700"></text>
+</svg>
+<input type="range" id="sl" min="1" max="9" value="4" aria-label="ปรับรัศมี">
+<p style="text-align:center;margin:0">ลากเพื่อเปลี่ยนรัศมี (หน่วย: ซม.) ดูว่า d เปลี่ยนตามอย่างไร</p>
+<ul>
+<li><b class="c-p">เส้นรอบวง</b> คือเส้นโค้งปิดที่เป็นขอบของวงกลม</li>
+<li><b class="c-b">รัศมี</b> คือระยะจากจุดศูนย์กลางถึงจุดใด ๆ บนเส้นรอบวง</li>
+<li><b class="c-v">เส้นผ่านศูนย์กลาง</b> คือส่วนของเส้นตรงที่ผ่านจุดศูนย์กลาง และปลายทั้งสองอยู่บนเส้นรอบวง</li>
+<li>วงกลมวงเดียวกันมีรัศมีและเส้นผ่านศูนย์กลางได้หลายเส้น แต่ทุกเส้นยาวเท่ากัน</li>
+<li>เรียกชื่อวงกลมตามจุดศูนย์กลาง เช่น วงกลมที่มีจุด O เป็นจุดศูนย์กลาง เรียกว่า “วงกลม O”</li>
+</ul>
+<div class="fm">เส้นผ่านศูนย์กลาง = 2 × รัศมี<br>รัศมี = เส้นผ่านศูนย์กลาง ÷ 2</div>
+</div>
+<h3>ตัวอย่าง</h3><div id="e1"></div>
+</section>
+
+<section id="s2">
+<div class="card w">
+<h2>8.2 การสร้างวงกลม</h2>
+<svg viewBox="0 0 300 180" style="width:100%;max-width:340px;display:block;margin:auto" role="img" aria-label="วงเวียนกำลังวาดวงกลม">
+<circle class="draw" cx="150" cy="90" r="70" fill="none" stroke="#ec6fa0" stroke-width="4" transform="rotate(-90 150 90)"/>
+<g class="arm"><line x1="150" y1="90" x2="220" y2="90" stroke="#4aa3df" stroke-width="4"/><circle cx="220" cy="90" r="5" fill="#8e6fd8"/></g>
+<circle cx="150" cy="90" r="5" fill="#e5484d"/>
+</svg>
+<p style="text-align:center;margin:0">ปลายวงเวียนข้างหนึ่งปักที่จุดศูนย์กลาง อีกข้างหมุนรอบ ระยะที่กางไว้คือรัศมี</p>
+<h3>สร้างด้วยวงเวียน</h3>
+<ol><li>กำหนดจุดศูนย์กลาง</li><li>กางวงเวียนให้ปลายทั้งสองห่างกันเท่ากับความยาวรัศมี (วัดกับไม้บรรทัด)</li><li>ปักปลายเข็มที่จุดศูนย์กลาง แล้วหมุนปลายดินสอครบรอบ</li></ol>
+<h3>สร้างด้วยแถบกระดาษ</h3>
+<p>เจาะรูที่แถบกระดาษสองรูให้ห่างกันเท่ากับรัศมี ปักรูหนึ่งที่จุดศูนย์กลาง ใช้ดินสอสอดอีกรูแล้วหมุนรอบ</p>
+<div class="card p">เมื่อโจทย์ให้ <b>เส้นผ่านศูนย์กลาง</b> ต้องหาก่อนว่า รัศมี = เส้นผ่านศูนย์กลาง ÷ 2 แล้วจึงกางวงเวียนเท่ารัศมี ไม่ใช่เท่าเส้นผ่านศูนย์กลาง!</div>
+</div>
+<h3>ตัวอย่าง</h3><div id="e2"></div>
+</section>
+
+<section id="s3">
+<div class="card w">
+<h2>8.3 ความยาวของเส้นรอบวง</h2>
+<p>เมื่อนำ <b>ความยาวเส้นรอบวง ÷ ความยาวเส้นผ่านศูนย์กลาง</b> ของวงกลมวงใดก็ตาม จะได้ค่าคงตัวค่าเดียวกัน ประมาณ 3.14 เรียกค่านี้ว่า <b>π (พาย)</b></p>
+<div class="fm">ความยาวเส้นรอบวง = πd = 2πr</div>
+<p>r คือรัศมี, d คือเส้นผ่านศูนย์กลาง (d = 2r)</p>
+<div class="card b"><b>เลือกค่า π:</b> โจทย์กำหนดค่า π มาให้ ให้ใช้ตามนั้น • π = 3.14 เหมาะกับรัศมี/เส้นผ่านศูนย์กลางที่เป็นทศนิยมหรือไม่ลงตัวกับ 7 • π = <span class="fr"><i>22</i><b>7</b></span> เหมาะเมื่อรัศมีหรือเส้นผ่านศูนย์กลางหารด้วย 7 ลงตัว เพื่อตัดทอนได้</div>
+<div class="card y"><b>การตัดทอนเศษส่วน:</b> ตัวเลขที่อยู่ตัวเศษกับตัวส่วนที่เท่ากันตัดกันได้ เพราะ <span class="fr"><i>7</i><b>7</b></span> = 1 เช่น 2 × <span class="fr"><i>22</i><b>7</b></span> × 7 = 2 × 22 × <span class="fr"><i><s>7</s></i><b><s>7</s></b></span> = 44</div>
+</div>
+<h3>ตัวอย่าง</h3><div id="e3"></div>
+</section>
+
+<section id="s4">
+<div class="card w">
+<h2>8.4 พื้นที่ของวงกลม</h2>
+<p>พื้นที่ คือบริเวณภายในเส้นรอบวง ใช้หน่วยตาราง เช่น ตารางเซนติเมตร (ตร.ซม.)</p>
+<svg viewBox="0 0 300 130" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="วงกลมสองขนาดเปรียบเทียบพื้นที่">
+<circle cx="80" cy="65" r="30" fill="#e3f2fd" stroke="#4aa3df" stroke-width="3"/><line x1="80" y1="65" x2="110" y2="65" stroke="#e5484d" stroke-width="3"/><text x="88" y="60" font-size="11">r=3</text>
+<circle cx="205" cy="65" r="60" fill="#fde8f0" stroke="#ec6fa0" stroke-width="3"/><line x1="205" y1="65" x2="265" y2="65" stroke="#e5484d" stroke-width="3"/><text x="224" y="60" font-size="11">r=6</text>
+</svg>
+<p style="text-align:center;margin:0">รัศมีเป็น 2 เท่า พื้นที่เป็น 2 × 2 = 4 เท่า (เพราะ r × r)</p>
+<div class="fm">พื้นที่ของวงกลม = πr² = π × r × r</div>
+<div class="card p"><b>ระวัง!</b> r² หมายถึง r × r <u>ไม่ใช่</u> r × 2 เช่น r = 5 → r² = 25 (ไม่ใช่ 10)</div>
+<p><b>วงกลมซ้อนกัน:</b> พื้นที่วงแหวน = พื้นที่วงกลมใหญ่ − พื้นที่วงกลมเล็ก</p>
+</div>
+<h3>ตัวอย่าง</h3><div id="e4"></div>
+</section>
+
+<section id="s5">
+<div class="card w">
+<h2>8.5 โจทย์ปัญหาเกี่ยวกับวงกลม</h2>
+<p>ทุกข้อให้คิดเป็น 5 ขั้น: <b>1) วิเคราะห์โจทย์ 2) วางแผน 3) แสดงวิธีทำ 4) สรุปคำตอบ (มีหน่วย) 5) ตรวจสอบ</b></p>
+<div class="card y"><b>วงล้อกลิ้ง:</b> กลิ้ง 1 รอบ ไปได้ไกลเท่ากับ <b>เส้นรอบวง</b> ดังนั้นกลิ้ง n รอบ ไปได้ n × เส้นรอบวง</div>
+</div>
+<h3>ตัวอย่าง</h3><div id="e5"></div>
+</section>
+
+<section id="s6">
+<div class="card w">
+<h2>ฝึกทำโจทย์ (สุ่มตัวเลขใหม่ได้ไม่จำกัด)</h2>
+<p>เลือกหน่วย: <select id="pu"></select></p>
+<div id="pq" style="font-size:1.1em;font-weight:600"></div>
+<div id="pfig"></div><p style="margin:4px 0">เลือกคำตอบที่ถูกต้อง 👇</p><div id="mc"></div><span id="pun" hidden></span>
+<button class="t" id="bc" hidden>.</button><button class="t alt" id="bh">ขอคำใบ้</button><button class="t gr" id="bs">ดูเฉลย</button><button class="t pk" id="bn">ข้อใหม่</button>
+<div id="fb"></div><div id="ph" class="hint"></div><div id="ps"></div>
+<p id="sc" style="color:var(--mut)"></p>
+<button class="t gr" id="rs">ล้างคะแนนและความก้าวหน้า</button>
+</div>
+</section>
+
+<section id="s7">
+<div class="card w">
+<h2>สรุปสูตรก่อนสอบ</h2>
+<div class="scroll"><table>
+<tr><th>เรื่อง</th><th>สูตร</th></tr>
+<tr><td>เส้นผ่านศูนย์กลาง</td><td>d = 2 × r</td></tr>
+<tr><td>รัศมี</td><td>r = d ÷ 2</td></tr>
+<tr><td>เส้นรอบวง</td><td>2πr หรือ πd</td></tr>
+<tr><td>พื้นที่วงกลม</td><td>πr² = π × r × r</td></tr>
+<tr><td>ค่า π</td><td>3.14 หรือ <span class="fr"><i>22</i><b>7</b></span> ตามที่โจทย์กำหนด</td></tr>
+</table></div>
+<h3>โจทย์ให้อะไร → ใช้สูตรไหน</h3>
+<div class="scroll"><table>
+<tr><th>โจทย์ให้</th><th>ต้องการ</th><th>ทำอย่างไร</th></tr>
+<tr><td>รัศมี</td><td>เส้นรอบวง</td><td>2 × π × r</td></tr>
+<tr><td>เส้นผ่านศูนย์กลาง</td><td>เส้นรอบวง</td><td>π × d (หรือหา r ก่อน)</td></tr>
+<tr><td>เส้นรอบวง</td><td>รัศมี</td><td>C = 2 × π × r แล้วหาร: r = C ÷ (2π)</td></tr>
+<tr><td>เส้นผ่านศูนย์กลาง</td><td>พื้นที่</td><td>หา r = d ÷ 2 ก่อน แล้ว π × r × r</td></tr>
+<tr><td>เส้นรอบวง</td><td>พื้นที่</td><td>หา r จากเส้นรอบวงก่อน แล้ว π × r × r</td></tr>
+<tr><td>วงล้อ n รอบ</td><td>ระยะทาง</td><td>n × เส้นรอบวง</td></tr>
+</table></div>
+<div class="card y"><b>ข้อควรระวัง:</b> พื้นที่ใช้หน่วยตาราง • เส้นรอบวงใช้หน่วยความยาว • ถ้าโจทย์ให้ d ต้องหาร 2 ก่อนใช้ πr² • r² คือ r × r • ใช้ π ตามที่โจทย์กำหนด</div>
+</div>
+</section>
+
+<div class="nx"><button class="t gr" id="pv">← ก่อนหน้า</button><button class="t" id="dn">เรียนจบหน่วยนี้ ✓</button><button class="t alt" id="nt">ถัดไป →</button></div>
+</main>
+<footer style="text-align:center;margin:30px 14px 20px;padding:16px;border-radius:24px;background:linear-gradient(120deg,#e3f2fd,#fde8f0,#fff6d6);font-family:'Itim',sans-serif"><div style="font-size:1.25em;color:#8e6fd8;letter-spacing:.08em">🎓 ACE ACADEMY</div><div style="color:#6b7090">BY KRU NEWT</div></footer>
+<button id="top" aria-label="กลับไปด้านบน" onclick="scrollTo({top:0})">↑</button>
+
+<script>
+const F=(n,d)=>`<span class="fr"><i>${n}</i><b>${d}</b></span>`;
+const X=t=>`<s>${t}</s>`;
+const fmt=n=>String(parseFloat((+n).toFixed(2)));
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const names=['8.1 ส่วนของวงกลม','8.2 การสร้างวงกลม','8.3 เส้นรอบวง','8.4 พื้นที่วงกลม','8.5 โจทย์ปัญหา','ฝึกทำโจทย์','สรุปสูตร'];
+let S={done:[],ok:0,tot:0},cur=0;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('circ8')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('circ8',JSON.stringify(S))}catch(e){}};
+
+/* ตัวอย่าง: level, q, hint, steps, ans */
+const E={
+e1:[
+{l:'ระดับ 1 พื้นฐาน',q:'วงกลมมีรัศมียาว 7 เซนติเมตร จงหาเส้นผ่านศูนย์กลาง',h:'เส้นผ่านศูนย์กลางเป็น 2 เท่าของรัศมี',s:['เส้นผ่านศูนย์กลาง = 2 × รัศมี','= 2 × 7','= 14'],a:'14 เซนติเมตร'},
+{l:'ระดับ 1 พื้นฐาน',q:'วงกลมมีเส้นผ่านศูนย์กลางยาว 18 เซนติเมตร รัศมียาวเท่าใด',h:'รัศมี = เส้นผ่านศูนย์กลาง ÷ 2',s:['รัศมี = เส้นผ่านศูนย์กลาง ÷ 2','= 18 ÷ 2','= 9'],a:'9 เซนติเมตร'},
+{l:'ระดับ 2 ปานกลาง',q:'วงกลมมีรัศมียาว 12.5 เซนติเมตร จงหาเส้นผ่านศูนย์กลาง',h:'ทศนิยมคูณ 2 ได้เหมือนจำนวนปกติ',s:['เส้นผ่านศูนย์กลาง = 2 × รัศมี','= 2 × 12.5','= 25'],a:'25 เซนติเมตร'}],
+e2:[
+{l:'ระดับ 2 ปานกลาง',q:'ต้องการสร้างวงกลมที่มีเส้นผ่านศูนย์กลางยาว 12 เซนติเมตร ต้องกางวงเวียนกว้างเท่าใด',h:'วงเวียนกางเท่ารัศมี',s:['ขั้นที่ 1 หารัศมี: 12 ÷ 2 = 6 เซนติเมตร','ขั้นที่ 2 กางวงเวียนให้ปลายทั้งสองห่างกัน 6 เซนติเมตร','ขั้นที่ 3 ปักเข็มที่จุดศูนย์กลาง แล้วหมุนดินสอครบรอบ'],a:'กางวงเวียน 6 เซนติเมตร'}],
+e3:[
+{l:'ระดับ 1 พื้นฐาน',q:`วงกลมรัศมี 7 เซนติเมตร หาเส้นรอบวง (π = ${F(22,7)})`,h:'เลือก π = 22/7 เพราะรัศมีเป็น 7 ตัดทอนได้',s:['เส้นรอบวง = 2πr',`= 2 × ${F(22,7)} × 7`,`ตัด 7 ที่ตัวส่วนกับ 7 : 2 × ${F(22,X(7))} × ${X(7)} → 2 × 22 × 1 <br>(เพราะ ${F(7,7)} = 1)`,'= 44'],a:'44 เซนติเมตร'},
+{l:'ระดับ 1 พื้นฐาน',q:'วงกลมรัศมี 6 เซนติเมตร หาเส้นรอบวง (π = 3.14)',h:'แทนค่า 2 × 3.14 × 6',s:['เส้นรอบวง = 2πr','= 2 × 3.14 × 6','= 6.28 × 6','= 37.68'],a:'37.68 เซนติเมตร'},
+{l:'ระดับ 2 ปานกลาง',q:`วงกลมรัศมี 21 เซนติเมตร หาเส้นรอบวง (π = ${F(22,7)})`,h:'21 ÷ 7 = 3',s:['เส้นรอบวง = 2πr',`= 2 × ${F(22,7)} × 21`,`ตัด 7 กับ 21 (21 ÷ 7 = 3): 2 × ${F(22,X(7))} × ${X(21)}<sup>3</sup>`,'= 2 × 22 × 3','= 44 × 3 = 132'],a:'132 เซนติเมตร'},
+{l:'ระดับ 3 ประยุกต์',q:'วงกลมมีเส้นรอบวงยาว 15.7 เมตร รัศมียาวเท่าใด (π = 3.14)',h:'ใช้ 2πr = เส้นรอบวง แล้วหารทั้งสองข้าง',s:['เส้นรอบวง = 2πr','15.7 = 2 × 3.14 × r','15.7 = 6.28 × r','r = 15.7 ÷ 6.28','r = 2.5','ตรวจ: 6.28 × 2.5 = 15.7 ✓'],a:'2.5 เมตร'}],
+e4:[
+{l:'ระดับ 1 พื้นฐาน',q:`วงกลมรัศมี 7 เซนติเมตร หาพื้นที่ (π = ${F(22,7)})`,h:'πr² = π × r × r',s:['พื้นที่ = πr²',`= ${F(22,7)} × 7 × 7`,`ตัด 7 ตัวส่วนกับ 7 ตัวหนึ่ง: ${F(22,X(7))} × ${X(7)} × 7 = 22 × 1 × 7`,'= 22 × 7 = 154'],a:'154 ตารางเซนติเมตร'},
+{l:'ระดับ 3 ประยุกต์',q:`วงกลมรัศมี 8.4 เซนติเมตร หาพื้นที่ (π = ${F(22,7)})`,h:'เปลี่ยน 8.4 เป็น 84/10 แล้วหา 84 ÷ 7',s:['พื้นที่ = πr²',`= ${F(22,7)} × 8.4 × 8.4`,`เปลี่ยน 8.4 = ${F(84,10)}: ${F(22,7)} × ${F(84,10)} × ${F(84,10)}`,`ตัด 7 กับ 84 (84 ÷ 7 = 12): ${F(22,X(7))} × ${F(X(84)+'<sup>12</sup>',10)} × ${F(84,10)}`,`= ${F('22 × 12 × 84','10 × 10')} = ${F(22176,100)}`,'= 221.76'],a:'221.76 ตารางเซนติเมตร'},
+{l:'ระดับ 2 ปานกลาง',q:'วงกลมมีเส้นผ่านศูนย์กลางยาว 20 เซนติเมตร หาพื้นที่ (π = 3.14)',h:'หาค่า r ก่อน',s:['r = d ÷ 2 = 20 ÷ 2 = 10','พื้นที่ = πr² = 3.14 × 10 × 10','= 3.14 × 100','= 314'],a:'314 ตารางเซนติเมตร'}],
+e5:[
+{l:'ระดับ 3 ประยุกต์',q:'วงล้อจักรยานมีเส้นผ่านศูนย์กลาง 70 เซนติเมตร กลิ้งไป 10 รอบ ได้ระยะทางเท่าใด (π = 3.14)',h:'1 รอบ = เส้นรอบวง',s:['<b>1 วิเคราะห์:</b> ให้ d = 70 ซม., 10 รอบ ถามระยะทาง','<b>2 วางแผน:</b> หาเส้นรอบวง (1 รอบ) แล้วคูณ 10','<b>3 ทำ:</b> เส้นรอบวง = πd = 3.14 × 70 = 219.8 ซม. <br>10 รอบ = 10 × 219.8 = 2,198','<b>4 ตอบ:</b> 2,198 เซนติเมตร','<b>5 ตรวจ:</b> 2,198 ÷ 10 = 219.8 ✓'],a:'2,198 เซนติเมตร'},
+{l:'ระดับ 4 ท้าทาย',q:'วงกลมใหญ่รัศมี 10 ซม. ซ้อนวงกลมเล็กรัศมี 6 ซม. (จุดศูนย์กลางเดียวกัน) พื้นที่วงแหวนเท่าใด (π = 3.14)',h:'พื้นที่ใหญ่ − พื้นที่เล็ก',s:['<b>วางแผน:</b> พื้นที่ส่วนที่ระบายสี = วงใหญ่ − วงเล็ก','วงใหญ่ = 3.14 × 10 × 10 = 314','วงเล็ก = 3.14 × 6 × 6 = 3.14 × 36 = 113.04','ส่วนที่ระบายสี = 314 − 113.04 = 200.96','<b>ตรวจ:</b> 3.14 × (100 − 36) = 3.14 × 64 = 200.96 ✓'],a:'200.96 ตารางเซนติเมตร'},
+{l:'ระดับ 4 ท้าทาย',q:`สี่เหลี่ยมจัตุรัสยาวด้านละ 14 ซม. มีวงกลมใหญ่สุดอยู่ข้างใน พื้นที่ส่วนที่เหลือนอกวงกลมเท่าใด (π = ${F(22,7)})`,h:'เส้นผ่านศูนย์กลางเท่ากับด้านของสี่เหลี่ยม',s:['d = 14 จึง r = 7','สี่เหลี่ยม = 14 × 14 = 196','วงกลม = '+F(22,7)+' × 7 × 7 = 22 × 7 = 154 (ตัด 7)','ส่วนที่เหลือ = 196 − 154 = 42'],a:'42 ตารางเซนติเมตร'},
+{l:'ระดับ 4 ท้าทาย',q:'วงกลมมีเส้นรอบวง 62.8 ซม. หาพื้นที่ (π = 3.14)',h:'หา r จากเส้นรอบวงก่อน',s:['62.8 = 2 × 3.14 × r = 6.28 × r','r = 62.8 ÷ 6.28 = 10','พื้นที่ = 3.14 × 10 × 10 = 314'],a:'314 ตารางเซนติเมตร'}]};
+
+function exHTML(x,i,f){x=Object.assign({},x,{q:x.q+(f?fig(f):'')});return `<div class="card ${['b','p','v','y'][i%4]}" data-n="0"><span class="lv">${x.l}</span><b>ข้อ ${i+1}</b> ${x.q}<div><button class="t alt" data-a="h">ดูแนวคิด</button><button class="t" data-a="s">ดูวิธีทำ</button><button class="t pk" data-a="a">ดูคำตอบ</button><button class="t gr" data-a="x">ซ่อนเฉลย</button></div><div class="hint">💡 ${x.h}</div>${x.s.map((t,i)=>`<div class="st">${t}${(w=>w?`<div class="why">${w}</div>`:'')(why(t,i,x.s.length))}</div>`).join('')}<div class="ans">ตอบ ${x.a}</div></div>`}
+const fig=o=>{const T=(x,y,t,c)=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">${t}</text>`,L=(a,b,c,d,col,w=3)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,C=(x,y,r,f,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="3"/>`,O=(x,y,a=-10,b=15)=>`<circle cx="${x}" cy="${y}" r="4" fill="#e5484d"/>`+T(x+a,y+b,'O','#e5484d'),N=t=>parseFloat(t.replace(/[^\d.]/g,''));let s='';const k=o.k;
+if(k=='c'){s=C(110,62,50,o.sh?'#cfe6f8':'#f4f9ff','#ec6fa0');if(o.d)s+=L(60,62,160,62,'#8e6fd8')+T(138,80,o.d,'#8e6fd8');if(o.r)s+=L(110,62,145,27,'#4aa3df',4)+T(186,30,o.r,'#4aa3df');s+=O(110,62);if(o.cap)s+=T(110,127,o.cap,'#2d3047')}
+if(k=='ring'){const q=52*N(o.r)/N(o.R);s=C(110,62,52,'#cfe6f8','#ec6fa0')+C(110,62,q,'#fff','#8e6fd8')+L(110,62,162,62,'#ec6fa0')+T(150,56,o.R,'#ec6fa0')+L(110,62,110-q*.7,62-q*.7,'#8e6fd8',4)+T(110-q*.7-6,62-q*.7-8,o.r,'#8e6fd8')+O(110,62)+T(110,127,'ส่วนสีฟ้า = วงแหวน','#2d3047')}
+if(k=='sqc'){s='<rect x="55" y="6" width="110" height="110" fill="#fde8f0" stroke="#ec6fa0" stroke-width="3"/>'+C(110,61,55,'#fff','#4aa3df')+L(55,61,165,61,'#8e6fd8')+T(140,54,o.d,'#8e6fd8')+O(110,61)+T(110,127,o.cap,'#2d3047')}
+if(k=='wheel'){s=C(55,66,38,'#fff','#4aa3df')+L(17,66,93,66,'#8e6fd8')+O(55,66)+T(55,58,o.d,'#8e6fd8')+L(8,106,212,106,'#9aa0bd')+L(100,44,195,44,'#ec6fa0')+T(148,36,'กลิ้ง '+o.n+' รอบ →','#ec6fa0')+T(148,125,'ระยะทาง = ?','#2d3047')}
+if(k=='comp'){s=L(85,14,50,104,'#9aa0bd',4)+L(85,14,120,104,'#9aa0bd',4)+C(85,14,5,'#fff','#9aa0bd')+L(50,104,120,104,'#4aa3df',4)+O(50,104,-14,4)+'<circle cx="120" cy="104" r="4" fill="#8e6fd8"/>'+T(100,124,o.r,'#4aa3df')+'<path d="M120 104 A70 70 0 0 0 50 34" fill="none" stroke="#ec6fa0" stroke-width="3" stroke-dasharray="5 5"/>'+T(170,60,o.d,'#ec6fa0')}
+return `<svg viewBox="0 0 220 130" class="fg" role="img" aria-label="รูปประกอบโจทย์">${s}</svg>`};
+const FG={e1:[{k:'c',r:'r = 7 ซม.',cap:'d = ?'},{k:'c',d:'d = 18 ซม.',cap:'r = ?'},{k:'c',r:'r = 12.5 ซม.',cap:'d = ?'}],e2:[{k:'comp',r:'กางวงเวียน = 6 ซม.',d:'d = 12 ซม.'}],e3:[{k:'c',r:'r = 7 ซม.',cap:'C = ?'},{k:'c',r:'r = 6 ซม.',cap:'C = ?'},{k:'c',r:'r = 21 ซม.',cap:'C = ?'},{k:'c',r:'r = ?',cap:'C = 15.7 ม.'}],e4:[{k:'c',r:'r = 7 ซม.',cap:'พื้นที่ = ?',sh:1},{k:'c',r:'r = 8.4 ซม.',cap:'พื้นที่ = ?',sh:1},{k:'c',d:'d = 20 ซม.',cap:'พื้นที่ = ?',sh:1}],e5:[{k:'wheel',d:'d = 70',n:10},{k:'ring',R:'R = 10',r:'r = 6'},{k:'sqc',d:'d = 14',cap:'ส่วนสีชมพู = ?'},{k:'c',r:'r = ?',cap:'C = 62.8 → พื้นที่ = ?',sh:1}]};
+const why=(t,i,n)=>/^<b>/.test(t)?'':i==n-1?'✅ สรุปผล: ได้ค่าที่ต้องการแล้ว เขียนคำตอบพร้อมหน่วยให้ถูกต้อง':/ตัด/.test(t)?'✂️ ตัดทอน: เลขเดียวกันที่อยู่ตัวเศษและตัวส่วนหารกันได้ 1 จึงตัดทิ้งได้ ทำให้คิดเลขง่ายขึ้น':i==0?'📝 ตั้งต้น: เขียนสูตร หรือหาค่าที่ต้องใช้ก่อน':'🔢 แทนค่าและคำนวณ: ทำทีละบรรทัด ไม่ข้ามขั้น';
+for(const k in E)document.getElementById(k).innerHTML=E[k].map((x,i)=>exHTML(x,i,FG[k][i])).join('');
+const fc=(c,e,t,f,tip,g)=>`<div class="fcard" style="--c:${c}"><div class="fe">${e}</div><h4>${t}</h4><div class="ff">${f}</div>${fig(g)}<div class="tip">💡 ${tip}</div></div>`;
+document.getElementById('s7').insertAdjacentHTML('afterbegin','<div class="fgrid">'+fc('#8e6fd8','📏','เส้นผ่านศูนย์กลาง และ รัศมี','d = 2 × r<br>r = d ÷ 2','d ยาวเป็น “สองเท่า” ของ r',{k:'c',r:'r',d:'d = 2r'})+fc('#ec6fa0','🎀','เส้นรอบวง','C = 2πr = πd','ขอบของวงกลม ใช้หน่วยความยาว (ซม., ม.)',{k:'c',r:'r',cap:'C = 2πr'})+fc('#4aa3df','🫧','พื้นที่วงกลม','A = πr² = π × r × r','r² คือ r × r (ไม่ใช่ r × 2) ใช้หน่วยตาราง',{k:'c',r:'r',cap:'A = πr²',sh:1})+fc('#f2b705','🥧','ค่า π (พาย)','π ≈ 3.14 หรือ '+F(22,7),'ใช้ตามที่โจทย์กำหนด • 22/7 ใช้เมื่อหารด้วย 7 ลงตัว',{k:'c',d:'d',cap:'C ÷ d = π ≈ 3.14'})+'</div>');
+document.addEventListener('mouseover',e=>{const b=e.target.closest('button,.op');if(!b||b.contains(e.relatedTarget)||Date.now()-(b._t||0)<500)return;b._t=Date.now();const r=b.getBoundingClientRect(),em=['✨','🎈','💖','⭐','🌈','🍭','🦉'];for(let i=0;i<3;i++){const s=document.createElement('span');s.className='pp';s.textContent=em[ri(0,6)];s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top-6)+'px';s.style.animationDelay=(i*.1)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.card'),a=b.dataset.a,st=c.querySelectorAll('.st');
+if(a=='h')c.querySelector('.hint').classList.toggle('show');
+if(a=='s'){const n=+c.dataset.n;if(n<st.length){st[n].classList.add('show');c.dataset.n=n+1;b.textContent=n+1<st.length?'ขั้นต่อไป ›':'ครบทุกขั้นแล้ว'}}
+if(a=='a')c.querySelector('.ans').classList.add('show');
+if(a=='x'){c.querySelectorAll('.show').forEach(t=>t.classList.remove('show'));c.dataset.n=0;c.querySelector('[data-a=s]').textContent='ดูวิธีทำ'}});
+
+/* รัศมีแบบโต้ตอบ */
+const sl=document.getElementById('sl');
+function dr(){const r=+sl.value,p=r*15;
+cc.setAttribute('r',p);dl.setAttribute('x1',150-p);dl.setAttribute('y1',100);dl.setAttribute('x2',150+p);dl.setAttribute('y2',100);
+rl.setAttribute('x1',150);rl.setAttribute('y1',100);rl.setAttribute('x2',150+p);rl.setAttribute('y2',100);
+rt.setAttribute('x',150+p/2-6);rt.setAttribute('y',118);rt.textContent='r='+r;dt.textContent='d = 2 × '+r+' = '+2*r+' ซม.'}
+sl.oninput=dr;dr();
+
+/* ตัวสร้างโจทย์สุ่ม */
+const G={
+1:()=>{if(Math.random()<.5){const r=ri(2,25);return{q:`วงกลมมีรัศมียาว ${r} ซม. เส้นผ่านศูนย์กลางยาวกี่ซม.`,a:2*r,u:'ซม.',h:'d = 2 × r',s:['d = 2 × r',`= 2 × ${r}`,`= ${2*r} ซม.`]}}const r=ri(2,20),d=2*r;return{q:`วงกลมมีเส้นผ่านศูนย์กลางยาว ${d} ซม. รัศมียาวกี่ซม.`,a:r,u:'ซม.',h:'r = d ÷ 2',s:['r = d ÷ 2',`= ${d} ÷ 2`,`= ${r} ซม.`]}},
+2:()=>{const r=ri(2,15),d=2*r;return{q:`ต้องการสร้างวงกลมที่มีเส้นผ่านศูนย์กลางยาว ${d} ซม. ต้องกางวงเวียนกว้างกี่ซม.`,a:r,u:'ซม.',h:'วงเวียนกางเท่ารัศมี',s:[`หารัศมี = ${d} ÷ 2 = ${r} ซม.`,`กางวงเวียน ${r} ซม.`]}},
+3:()=>{const t=ri(1,3);if(t==1){const k=ri(1,5),r=7*k;return{q:`วงกลมรัศมี ${r} ซม. หาเส้นรอบวง (π = 22/7)`,a:44*k,u:'ซม.',h:`${r} หารด้วย 7 ลงตัว ได้ ${k}`,s:['C = 2πr',`= 2 × ${F(22,7)} × ${r}`,`ตัด 7 กับ ${r} (${r} ÷ 7 = ${k}): 2 × ${F(22,X(7))} × ${X(r)} → 2 × 22 × ${k}`,`= ${44*k} ซม.`]}}
+if(t==2){const r=ri(2,20);return{q:`วงกลมรัศมี ${r} ซม. หาเส้นรอบวง (π = 3.14)`,a:6.28*r,u:'ซม.',h:'2 × 3.14 = 6.28',s:['C = 2πr',`= 2 × 3.14 × ${r}`,`= 6.28 × ${r}`,`= ${fmt(6.28*r)} ซม.`]}}
+const r=ri(2,20),C=fmt(6.28*r);return{q:`วงกลมมีเส้นรอบวงยาว ${C} ซม. รัศมียาวกี่ซม. (π = 3.14)`,a:r,u:'ซม.',h:'r = C ÷ (2 × 3.14)',s:['C = 2πr',`${C} = 2 × 3.14 × r`,`${C} = 6.28 × r`,`r = ${C} ÷ 6.28 = ${r} ซม.`]}},
+4:()=>{const t=ri(1,3);if(t==1){const k=ri(1,4),r=7*k;return{q:`วงกลมรัศมี ${r} ซม. หาพื้นที่ (π = 22/7)`,a:154*k*k,u:'ตร.ซม.',h:'ตัด 7 ตัวส่วนกับ r ตัวใดตัวหนึ่ง',s:['A = πr²',`= ${F(22,7)} × ${r} × ${r}`,`ตัด 7 กับ ${r} (${r} ÷ 7 = ${k}): ${F(22,X(7))} × ${X(r)} × ${r} → 22 × ${k} × ${r}`,`= ${22*k} × ${r} = ${154*k*k} ตร.ซม.`]}}
+if(t==2){const r=ri(2,15);return{q:`วงกลมรัศมี ${r} ซม. หาพื้นที่ (π = 3.14)`,a:3.14*r*r,u:'ตร.ซม.',h:'หา r × r ก่อน แล้วคูณ 3.14',s:['A = πr²',`= 3.14 × ${r} × ${r}`,`= 3.14 × ${r*r}`,`= ${fmt(3.14*r*r)} ตร.ซม.`]}}
+const r=ri(2,15),d=2*r;return{q:`วงกลมมีเส้นผ่านศูนย์กลางยาว ${d} ซม. หาพื้นที่ (π = 3.14)`,a:3.14*r*r,u:'ตร.ซม.',h:'หา r = d ÷ 2 ก่อน',s:[`r = ${d} ÷ 2 = ${r}`,'A = πr²',`= 3.14 × ${r} × ${r} = 3.14 × ${r*r}`,`= ${fmt(3.14*r*r)} ตร.ซม.`]}},
+5:()=>{if(Math.random()<.6){const d=ri(2,10)*10,n=ri(3,20),C=3.14*d;return{q:`วงล้อมีเส้นผ่านศูนย์กลาง ${d} ซม. กลิ้งไป ${n} รอบ ได้ระยะทางกี่ซม. (π = 3.14)`,a:C*n,u:'ซม.',h:'1 รอบ = เส้นรอบวง',s:['เส้นรอบวง = πd',`= 3.14 × ${d} = ${fmt(C)} ซม.`,`${n} รอบ = ${n} × ${fmt(C)}`,`= ${fmt(C*n)} ซม.`]}}
+const R=ri(6,15),r=ri(2,R-2);return{q:`วงกลมรัศมี ${R} ซม. ซ้อนวงกลมรัศมี ${r} ซม. (ศูนย์กลางเดียวกัน) พื้นที่วงแหวนกี่ ตร.ซม. (π = 3.14)`,a:3.14*(R*R-r*r),u:'ตร.ซม.',h:'พื้นที่ใหญ่ − พื้นที่เล็ก',s:[`ใหญ่ = 3.14 × ${R} × ${R} = ${fmt(3.14*R*R)}`,`เล็ก = 3.14 × ${r} × ${r} = ${fmt(3.14*r*r)}`,`ผลต่าง = ${fmt(3.14*R*R)} − ${fmt(3.14*r*r)}`,`= ${fmt(3.14*(R*R-r*r))} ตร.ซม.`]}}};
+let P;
+const pu=document.getElementById('pu');
+pu.innerHTML=[1,2,3,4,5].map(i=>`<option value="${i}">${names[i-1]}</option>`).join('');
+const autoFig=q=>{let m;
+if(m=q.match(/รัศมี (\d+) ซม. ซ้อนวงกลมรัศมี (\d+)/))return fig({k:'ring',R:'R = '+m[1],r:'r = '+m[2]});
+if(m=q.match(/ศูนย์กลาง (\d+) ซม. กลิ้งไป (\d+)/))return fig({k:'wheel',d:'d = '+m[1]+' ซม.',n:m[2]});
+if(m=q.match(/สร้างวงกลม.*ศูนย์กลางยาว (\d+)/))return fig({k:'comp',d:'d = '+m[1]+' ซม.',r:'กางเท่าไร?'});
+if(m=q.match(/เส้นรอบวงยาว ([\d.]+)/))return fig({k:'c',r:'r = ?',cap:'C = '+m[1]+' ซม.'});
+const ar=/พื้นที่/.test(q);
+if(m=q.match(/รัศมี(?:ยาว)? (\d+)/))return fig({k:'c',r:'r = '+m[1]+' ซม.',cap:ar?'พื้นที่ = ?':/เส้นรอบวง/.test(q)?'C = ?':'d = ?',sh:ar});
+if(m=q.match(/ศูนย์กลางยาว (\d+)/))return fig({k:'c',d:'d = '+m[1]+' ซม.',cap:ar?'พื้นที่ = ?':'r = ?',sh:ar});
+return ''};
+function boom(){for(let i=0;i<18;i++){const e=document.createElement('span');e.className='cf';e.textContent=['🎈','⭐','🎉','💖','✨'][i%5];e.style.left=ri(2,95)+'vw';e.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}}
+function newQ(){P=G[pu.value]();P.t=0;bs.classList.add('lock');pq.textContent=P.q.replace(/<[^>]+>/g,'');pfig.innerHTML=autoFig(P.q);fb.textContent='';ph.className='hint';ps.innerHTML='';
+const a=+fmt(P.a),set=new Set([a]);[a*2,a/2,a+10,a*3,a+7,a+1,Math.abs(a-5)].sort(()=>Math.random()-.5).forEach(x=>{x=+fmt(x);if(x>0&&set.size<4)set.add(x)});
+mc.innerHTML=[...set].sort(()=>Math.random()-.5).map((x,i)=>`<button class="op" data-v="${x}"><span class="lt">${'กขคง'[i]}</span>${x} ${P.u}</button>`).join('');
+mc.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(P.done||b.disabled)return;const v=+b.dataset.v,ok=Math.abs(v-P.a)<.005;if(!P.t){P.t=1;bs.classList.remove('lock');chk(v)}else if(ok){fb.className='good';fb.textContent='ถูกแล้ว! กด “ดูเฉลย” ได้เลย'}else{fb.className='bad';fb.textContent='ลองข้ออื่นอีกครั้งนะ'}b.classList.add(ok?'okb':'nob');if(ok)P.done=1;else b.disabled=true})}
+function sc(){document.getElementById('sc').textContent=`คะแนนสะสม: ถูก ${S.ok} จาก ${S.tot} ข้อ • 🔥 ถูกติดกัน ${S.st||0} ข้อ ${'⭐'.repeat(Math.min(10,Math.floor(S.ok/5)))}`}
+function showSol(){ps.innerHTML='<div class="card b" id="sol"><b>📖 เฉลยทีละขั้น</b></div>';let n=0;const box=document.getElementById('sol'),nb=document.createElement('button');nb.className='t';
+const add=()=>{if(n<P.s.length){const t=P.s[n],w=why(t,n,P.s.length),d=document.createElement('div');d.className='st show';d.innerHTML=`<b>ขั้นที่ ${n+1}</b> ${t}${w?`<div class="why">${w}</div>`:''}`;box.insertBefore(d,nb);n++;nb.textContent=n<P.s.length?`ดูขั้นที่ ${n+1} 👉`:'ดูคำตอบสุดท้าย 🏁'}else{nb.remove();box.insertAdjacentHTML('beforeend',`<div class="ans show">ตอบ ${fmt(P.a)} ${P.u}</div>`)}};
+nb.onclick=add;box.appendChild(nb);add()}
+window.chk=v=>{S.tot++;
+if(Math.abs(v-P.a)<.005){S.ok++;S.st=(S.st||0)+1;fb.className='good';fb.textContent=['เก่งมาก! 🎉','ถูกต้อง สุดยอด! ⭐','ยอดเยี่ยม! 🦉'][ri(0,2)]+' กดปุ่ม “ดูเฉลย” เพื่อดูวิธีทำทีละขั้นนะ';boom()}
+else{fb.className='bad';fb.textContent='ยังไม่ถูก ลองดูคำใบ้แล้วเลือกใหม่นะ';S.st=0;ph.textContent='💡 '+P.h;ph.className='hint show'}save();sc()};
+bh.onclick=()=>{ph.textContent='💡 '+P.h;ph.className='hint show'};
+bs.onclick=()=>{if(!P.t){fb.className='bad';fb.textContent='ตอบคำถามก่อน แล้วค่อยกดดูเฉลยนะ 😉';return}if(!P.shown){P.shown=1;showSol()}};bn.onclick=newQ;pu.onchange=newQ;
+rs.onclick=()=>{S={done:[],ok:0,tot:0};save();sc();prog()};
+
+/* นำทาง */
+const nav=document.getElementById('nav');
+nav.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+function go(i){cur=Math.max(0,Math.min(6,i));document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j==cur));
+nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==cur));
+nav.children[cur].scrollIntoView({inline:'center',block:'nearest'});dn.style.display=cur<5?'':'none';scrollTo({top:0});if(cur==5&&!P)newQ();sc()}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+pv.onclick=()=>go(cur-1);nt.onclick=()=>go(cur+1);
+dn.onclick=()=>{if(!S.done.includes(cur))S.done.push(cur);save();prog()};
+function prog(){const p=Math.round(S.done.length/5*100);pg.style.width=p+'%';pt.textContent=`เรียนจบแล้ว ${p}% (${S.done.length}/5 หน่วย)`}
+prog();go(0);
+</script>
+</body>
+</html>
